@@ -143,7 +143,9 @@ requests. Use narrow filters.
 **Bulk download is CDN traffic, not API traffic**, and files are fetched 250ms
 apart. Downloading hundreds of files at once is still worth being sensible about.
 
-**Keep Vencord updated.** `./scripts/setup.sh` pulls the latest and rebuilds.
+**Keep Vencord updated.** `./scripts/update.sh` pulls the latest, rebuilds, and
+re-checks the plugin's patch against Discord's current code. (Re-running the
+one-line installer does the same minus the patch check.)
 Vencord's own auto-updater is switched off by `install.sh`, because it replaces
 `dist/` with a downloaded release and would wipe out this build. Running an
 outdated client mod is the more realistic risk here — stale patches break, and

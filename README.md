@@ -82,7 +82,7 @@ Details below; if anything goes wrong, jump to
 - [Install](#install)
 - [Using it](#using-it)
 - [Settings](#settings)
-- [Updating and rebuilding](#updating-and-rebuilding)
+- [Updating](#updating)
 - [Uninstalling](#uninstalling)
 - [Troubleshooting](#troubleshooting)
 - [Project layout](#project-layout)
@@ -249,7 +249,12 @@ So there's nothing to re-patch. The script simply makes that `dist` folder a
 
 It also turns off Vencord's auto-updater, because that updater replaces `dist/`
 with a downloaded release, which would wipe out this build. Update with
-`./scripts/setup.sh` instead.
+`./scripts/update.sh` instead — see [Updating](#updating).
+
+On Windows without Developer Mode, symlinks aren't available and the script
+falls back to **copying** the build into place. Everything works the same, with
+one difference: rebuilds are not automatically live, so re-run `install.sh`
+after each build. The script tells you which of the two happened.
 
 > This sidesteps Vencord's `pnpm inject` entirely, which is an interactive
 > terminal UI that has to be driven by hand. If you ever do need it, run
@@ -292,47 +297,71 @@ Found under **Settings → Vencord → Plugins → MediaTab**.
 
 ---
 
-## Updating and rebuilding
+## Updating
 
-After editing anything in `plugin/mediaTab/`:
+**Run the same one-line command you installed with.** That's the whole answer
+for normal use:
+
+**Windows:**
+
+```
+powershell -c "irm https://raw.githubusercontent.com/destination/mediatab/main/get.ps1 | iex"
+```
+
+**macOS / Linux:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/destination/mediatab/main/get.sh | bash
+```
+
+It notices the existing install, pulls the latest MediaTab **and** the latest
+Vencord, rebuilds, and relinks. It closes Discord itself for the last step, so
+you don't have to quit it first. Your Vencord settings and plugin settings are
+untouched — re-runs don't reset anything and don't re-backup anything. Reopen
+Discord and press `Ctrl+R` / `Cmd+R` when it finishes.
+
+**Do this every few weeks.** Not because it breaks loudly, but because running a
+stale client mod is the more realistic risk: patches drift out of date against
+Discord's code, and a broken patch throws errors inside Discord's own code.
+
+Vencord's built-in auto-updater is deliberately switched off (it would replace
+this build with a stock download and MediaTab would disappear), so this is the
+only thing keeping you current.
+
+### If you cloned by hand
+
+```bash
+cd mediatab
+./scripts/update.sh
+```
+
+Same job, plus two extra checks the one-liner skips: it typechecks, and it
+**re-checks the plugin's patch against Discord's current code**. If it reports
+failing tests, the header button probably won't appear — that's the patch
+needing a nudge, and [docs/MAINTENANCE.md](docs/MAINTENANCE.md) walks through
+fixing it.
+
+Because the build is symlinked, it's live the moment `update.sh` finishes — just
+reload Discord. (If `install.sh` had to copy rather than symlink — Windows
+without Developer Mode — run `./scripts/install.sh` again afterwards. `update.sh`
+detects this and says so.)
+
+### Rebuilding after your own edits
+
+After changing anything in `plugin/mediaTab/`:
 
 ```bash
 ./scripts/build.sh     # sync + build, then Cmd+R in Discord
 ```
 
-No reinstall needed — the `dist` symlink means a new build is live the moment
-it finishes.
-
-Or leave a watcher running:
+No reinstall needed — the `dist` symlink means a new build is live the moment it
+finishes. Or leave a watcher running:
 
 ```bash
 ./scripts/watch.sh     # rebuilds on save; still press Cmd+R to reload
 ```
 
-### Updating Vencord
-
-`install.sh` turns off Vencord's built-in auto-updater, because that updater
-replaces `dist/` with a downloaded release and would wipe this build out. Update
-with this instead:
-
-```bash
-./scripts/update.sh
-```
-
-It pulls the latest Vencord, reinstalls deps if the version moved, re-syncs the
-plugin, typechecks, **re-checks the plugin's patch against Discord's current
-code**, and rebuilds. Because the build is symlinked, it's live the moment it
-finishes — just reload Discord.
-
-Worth running every few weeks. Running a stale client mod is the more realistic
-risk: patches drift out of date and broken patches throw errors inside Discord's
-own code.
-
-If it reports failing tests, the header button probably won't appear — that's
-the patch needing a nudge, and [docs/MAINTENANCE.md](docs/MAINTENANCE.md) walks
-through it.
-
-### Updating Discord
+### When Discord updates itself
 
 Let it update normally. Two things worth knowing:
 
