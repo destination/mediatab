@@ -47,6 +47,20 @@ vencord_dir() {
     return 1
 }
 
+# How to run pnpm on this machine. Vencord pins pnpm via package.json's
+# packageManager field, so corepack is the intended route - but corepack isn't
+# always enabled, and enabling it can need permissions the user hasn't got.
+# Fall back to whatever works rather than failing the install.
+pnpm_cmd() {
+    if command -v pnpm >/dev/null 2>&1; then
+        echo "pnpm"
+    elif command -v corepack >/dev/null 2>&1; then
+        echo "corepack pnpm"
+    else
+        echo "npx --yes pnpm"
+    fi
+}
+
 # True when Discord (or Vesktop) is running.
 discord_running() {
     pgrep -x Discord >/dev/null 2>&1 && return 0

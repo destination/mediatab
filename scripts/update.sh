@@ -29,14 +29,14 @@ if [ "$BEFORE" = "$AFTER" ]; then
 else
     echo "    updated to $(node -p "require('./Vencord/package.json').version")"
     echo "==> installing dependencies"
-    (cd Vencord && pnpm install --frozen-lockfile)
+    (cd Vencord && $(pnpm_cmd) install --frozen-lockfile)
 fi
 
 echo "==> syncing the plugin"
 "$ROOT/scripts/sync.sh"
 
 echo "==> typechecking"
-(cd Vencord && pnpm testTsc)
+(cd Vencord && $(pnpm_cmd) testTsc)
 
 echo "==> checking the plugin's patch against Discord's current code"
 if node tests/fetch-discord-bundle.mjs >/dev/null 2>&1; then
@@ -53,7 +53,7 @@ else
 fi
 
 echo "==> building"
-(cd Vencord && pnpm build)
+(cd Vencord && $(pnpm_cmd) build)
 
 VENCORD_DIR="$(vencord_dir 2>/dev/null || true)"
 if [ -n "$VENCORD_DIR" ] && [ -L "$VENCORD_DIR/dist" ]; then
