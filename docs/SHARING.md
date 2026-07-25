@@ -24,33 +24,23 @@ Works on macOS, Windows and Linux. Windows users should run the commands in
 
 ## Getting them the code
 
-### Option A — a git repo (best)
+### Option A — send them the link (easiest)
 
-Push this project somewhere they can clone:
+The project is published at
+**<https://github.com/destination/mediatab>**
 
-```bash
-cd ~/Documents/code/random-quick/vencord-custom-media-extension
-git init
-git add .
-git commit -m "MediaTab"
-gh repo create mediatab --private --source=. --push   # or --public
-```
+Send them that. They clone it and run two scripts — see
+[What they run](#what-they-run) below. Nothing else needed.
 
-`Vencord/` and the test caches are gitignored, so you're only sharing the
-plugin, scripts and docs — a few hundred KB.
+### Option B — a release zip
 
-If the repo is private, add them as a collaborator, or just use Option B.
+If they'd rather not use git, point them at
+**<https://github.com/destination/mediatab/releases/latest>** and have them
+download the **Source code (zip)**, unzip it, and run the same two scripts from
+inside the folder.
 
-### Option B — a zip
-
-```bash
-cd ~/Documents/code/random-quick
-zip -r mediatab.zip vencord-custom-media-extension \
-    -x '*/Vencord/*' '*/tests/.build/*' '*/tests/.cache/*' '*/.git/*' \
-       '*/vencord-settings-backup-*/*'
-```
-
-Send them `mediatab.zip`. Same contents as the repo.
+They'll still need Node and git installed, because `setup.sh` clones Vencord
+itself.
 
 ### Not recommended — sending a built `dist/`
 
@@ -68,7 +58,7 @@ a Vencord checkout they cloned themselves. Keep that property.
 ## What they run
 
 ```bash
-git clone <your repo url> mediatab      # or unzip mediatab.zip
+git clone https://github.com/destination/mediatab.git
 cd mediatab
 
 ./scripts/setup.sh       # clones Vencord, installs deps, builds — ~2 minutes

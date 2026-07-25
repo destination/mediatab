@@ -17,7 +17,7 @@ You need [Vencord](https://vencord.dev/download/) already installed, plus
 Node.js 22+ and git. On Windows use **Git Bash**.
 
 ```bash
-git clone https://github.com/OWNER/REPO.git mediatab
+git clone https://github.com/destination/mediatab.git mediatab
 cd mediatab
 
 ./scripts/setup.sh       # clones Vencord, installs deps, builds (~2 min)
@@ -143,8 +143,8 @@ So the only supported route is building Vencord from source once. The good news:
 - It takes about two minutes and is fully reversible with
   `scripts/uninstall.sh`.
 - The trade-off: Vencord's built-in auto-updater no longer manages your install.
-  You update with `./scripts/setup.sh`, which pulls the latest Vencord and
-  rebuilds.
+  You update with `./scripts/update.sh`, which pulls the latest Vencord,
+  rebuilds, and re-checks the plugin against Discord's current code.
 
 ### Is this allowed?
 
@@ -160,15 +160,16 @@ you install.
 
 ## Install
 
-You need Vencord already installed the normal way (you do). Then:
+Vencord must already be installed the normal way. Then:
 
 ```bash
-cd ~/Documents/code/random-quick/vencord-custom-media-extension
+git clone https://github.com/destination/mediatab.git
+cd mediatab
 
 # 1. clone Vencord, install deps, copy the plugin in, build
 ./scripts/setup.sh
 
-# 2. quit Discord completely first — Cmd+Q, not just closing the window
+# 2. quit Discord completely first — Cmd+Q, or tray icon → Quit
 ./scripts/install.sh
 ```
 
@@ -176,7 +177,8 @@ Then in Discord:
 
 1. **Settings → Vencord → Plugins**
 2. Search **MediaTab**, toggle it on
-3. **Reload Discord** with `Cmd+R` — Vencord's patches only apply on a fresh load
+3. **Reload Discord** with `Ctrl+R` / `Cmd+R` — Vencord's patches only apply on
+   a fresh load
 
 A media icon appears in the channel header. Done.
 
