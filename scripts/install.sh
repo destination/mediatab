@@ -42,8 +42,11 @@ EOF
     exit 1
 fi
 
-echo "==> backing up Vencord settings"
-if [ -d "$VENCORD_DIR/settings" ]; then
+# Only worth backing up on a first install, when there's a real stock build to
+# displace. Re-runs (i.e. updates) change nothing about settings, and backing up
+# every time just litters the folder.
+if [ ! -L "$LIVE_DIST" ] && [ -d "$VENCORD_DIR/settings" ]; then
+    echo "==> backing up Vencord settings"
     BACKUP="$ROOT/vencord-settings-backup-$(date +%Y%m%d-%H%M%S)"
     cp -R "$VENCORD_DIR/settings" "$BACKUP"
     echo "    saved to $BACKUP"

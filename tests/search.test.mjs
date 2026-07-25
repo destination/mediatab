@@ -328,10 +328,20 @@ test("never has more than one search in flight, and spaces requests out", async 
             RestAPI.get = original;
         }
 
+        // This is the assertion that matters and it's fully deterministic:
+        // the paced queue must serialise everything.
         assert.equal(maxInFlight, 1, "the plugin must never run two searches at once");
         assert.ok(starts.length >= 2, "expected several requests");
+
+        // Wall-clock spacing gets a loose threshold on purpose. The queue is
+        // module-level state shared with every other test in this file, and
+        // timer granularity under load isn't exact, so demanding the full gap
+        // makes this flaky. Half the gap still fails loudly if pacing is
+        // removed, since unpaced requests land ~0ms apart.
+        const floor = 60 / 2;
         for (let i = 1; i < starts.length; i++) {
-            assert.ok(starts[i] - starts[i - 1] >= 55, `requests ${i - 1}→${i} were only ${starts[i] - starts[i - 1]}ms apart`);
+            const gap = starts[i] - starts[i - 1];
+            assert.ok(gap >= floor, `requests ${i - 1}→${i} were only ${gap}ms apart, expected >= ${floor}ms`);
         }
     } finally {
         __setRequestGap(0);

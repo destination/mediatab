@@ -11,25 +11,64 @@ Media tab — but with real filters and a details view.
 └──────────────────────────────────────────────────────────────────┘
 ```
 
-## Quick start
+## Install — one command
 
-You need [Vencord](https://vencord.dev/download/) already installed, plus
-Node.js 22+ and git. On Windows use **Git Bash**.
+You need [Vencord](https://vencord.dev/download/) installed first. Then paste
+**one line** and wait a couple of minutes.
+
+**Windows** — Command Prompt or PowerShell:
+
+```
+powershell -c "irm https://raw.githubusercontent.com/destination/mediatab/main/get.ps1 | iex"
+```
+
+**macOS / Linux** — Terminal:
 
 ```bash
-git clone https://github.com/destination/mediatab.git mediatab
+curl -fsSL https://raw.githubusercontent.com/destination/mediatab/main/get.sh | bash
+```
+
+It installs anything missing, downloads MediaTab, builds it against the latest
+Vencord, closes Discord, and hooks everything up.
+
+Then in Discord:
+
+1. **Settings → Vencord → Plugins**
+2. Search **MediaTab**, switch it on
+3. Press `Ctrl+R` / `Cmd+R`
+
+A picture icon appears at the top right of any chat, next to the pin.
+
+**To update, run the exact same command again.** It pulls the latest MediaTab
+*and* the latest Vencord and rebuilds both.
+
+<details>
+<summary>Prefer to do it by hand?</summary>
+
+```bash
+git clone https://github.com/destination/mediatab.git
 cd mediatab
-
-./scripts/setup.sh       # clones Vencord, installs deps, builds (~2 min)
-
-# quit Discord completely first - Cmd+Q, or tray icon -> Quit
+./scripts/setup.sh       # clones Vencord, installs deps, builds
+# quit Discord completely, then:
 ./scripts/install.sh
 ```
 
-Start Discord → **Settings → Vencord → Plugins** → enable **MediaTab** →
-reload with `Ctrl+R` / `Cmd+R`.
+Update later with `./scripts/update.sh`.
+</details>
 
-Later, to update: `./scripts/update.sh`.
+<details>
+<summary>Is piping a script into a shell safe?</summary>
+
+It's the same pattern rustup, Homebrew and nvm use, and the safety comes from
+being able to read what you're running. Both scripts are short and deliberately
+kept that way — open
+[get.sh](https://github.com/destination/mediatab/blob/main/get.sh) or
+[get.ps1](https://github.com/destination/mediatab/blob/main/get.ps1) and read
+them first. They need no admin rights and never modify Discord's own files.
+
+If you'd rather not pipe, use the by-hand steps above — they do exactly the same
+thing.
+</details>
 
 Details below; if anything goes wrong, jump to
 [Troubleshooting](#troubleshooting).

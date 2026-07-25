@@ -1,44 +1,80 @@
 # Giving it to a friend
 
-Short version: they need Vencord installed the normal way, then three commands.
+**Send them two things:** the Vencord download page, and one command.
 
-There is no way around building it — Vencord compiles plugins into its bundle,
-so there's no file to drop in. See
-[VENCORD-PLUGINS.md](VENCORD-PLUGINS.md) for why. The build is quick and the
-scripts handle it.
+### 1. Install Vencord
+
+<https://vencord.dev/download/> — download, run it, click **Install**. Start
+Discord and check there's a Vencord section in Settings.
+
+### 2. Paste one command
+
+**Windows** — Start menu, type `cmd`, press enter, paste this:
+
+```
+powershell -c "irm https://raw.githubusercontent.com/destination/mediatab/main/get.ps1 | iex"
+```
+
+**macOS** — Spotlight (`Cmd+Space`), type `Terminal`, press enter, paste this:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/destination/mediatab/main/get.sh | bash
+```
+
+Then wait a couple of minutes. It installs whatever's missing (Git, Node.js on
+Windows via winget), downloads MediaTab, builds it against the latest Vencord,
+closes Discord and hooks it up.
+
+### 3. Switch it on
+
+Open Discord → **Settings → Vencord → Plugins** → search **MediaTab** → toggle
+it on → press `Ctrl+R`.
+
+That's it. To update later, they run the **same command again**.
 
 ---
 
-## What they need first
+## Why there's a build step at all
+
+There's no way around it — Vencord compiles plugins into its bundle, so there's
+no file to drop in. See [VENCORD-PLUGINS.md](VENCORD-PLUGINS.md) for why. The
+one-command installer just hides the build behind a single paste.
+
+---
+
+## What they need
+
+The installer handles most of this itself:
 
 | | |
 |---|---|
-| **Vencord** | Installed normally from [vencord.dev/download](https://vencord.dev/download/). Start Discord once and confirm the Vencord tab appears in Settings. |
-| **Node.js 22+** | [nodejs.org](https://nodejs.org/) — the LTS build is fine |
-| **git** | Preinstalled on macOS and Linux. On Windows: [git-scm.com](https://git-scm.com/), which also gives them Git Bash |
+| **Vencord** | Must be installed first — the installer won't do this, and tells them so with a link |
+| **Node.js 22+** | Auto-installed on Windows via winget; on macOS via Homebrew if present, otherwise it links to nodejs.org |
+| **git** | Same |
 
-Works on macOS, Windows and Linux. Windows users should run the commands in
-**Git Bash**, not PowerShell.
+Works on macOS, Windows and Linux.
 
 ---
 
-## Getting them the code
+## If they'd rather not paste a command
 
-### Option A — send them the link (easiest)
+### Do it by hand
 
-The project is published at
-**<https://github.com/destination/mediatab>**
+```bash
+git clone https://github.com/destination/mediatab.git
+cd mediatab
+./scripts/setup.sh
+# quit Discord completely, then:
+./scripts/install.sh
+```
 
-Send them that. They clone it and run two scripts — see
-[What they run](#what-they-run) below. Nothing else needed.
+Exactly what the one-liner does, just visible.
 
-### Option B — a release zip
+### No git at all
 
-If they'd rather not use git, point them at
-**<https://github.com/destination/mediatab/releases/latest>** and have them
-download the **Source code (zip)**, unzip it, and run the same two scripts from
-inside the folder.
-
+Point them at
+<https://github.com/destination/mediatab/releases/latest>, have them download
+**Source code (zip)**, unzip it, and run the two scripts from inside the folder.
 They'll still need Node and git installed, because `setup.sh` clones Vencord
 itself.
 
@@ -53,27 +89,9 @@ token stealer. Your friend cannot read a minified 700KB bundle to check what's
 in it. Building from source means they run code they can actually inspect, from
 a Vencord checkout they cloned themselves. Keep that property.
 
----
-
-## What they run
-
-```bash
-git clone https://github.com/destination/mediatab.git
-cd mediatab
-
-./scripts/setup.sh       # clones Vencord, installs deps, builds — ~2 minutes
-
-# quit Discord completely first (Cmd+Q / tray → Quit, not just the window)
-./scripts/install.sh
-```
-
-Then in Discord:
-
-1. **Settings → Vencord → Plugins**
-2. Search **MediaTab**, toggle it on
-3. Reload with `Ctrl+R` / `Cmd+R`
-
-The Media icon appears in the channel header.
+The one-command installer keeps that property too: `get.sh` and `get.ps1` are
+short enough to read in a minute, and they only ever fetch code from this public
+repo and from Vencord's own.
 
 ---
 
@@ -111,10 +129,10 @@ nobody gets banned for using them. Point them at
 [RULES-AND-RISK.md](RULES-AND-RISK.md) — it's the honest version, including why
 "undetectable" isn't something anyone can promise.
 
-**Their auto-updater gets turned off.** Vencord's updater replaces `dist/` with
-a downloaded release, which would wipe the plugin out. They update with
-`./scripts/update.sh` instead, which pulls the latest Vencord, rebuilds, and
-verifies the plugin's patch still matches Discord's current code.
+**Updating is the same command.** Vencord's own updater gets turned off, because
+it replaces `dist/` with a downloaded release and would wipe the plugin out.
+Re-running the one-liner pulls the latest MediaTab *and* the latest Vencord and
+rebuilds both, so tell them: if something looks broken, paste the command again.
 
 **Don't screenshot it in servers that ban client mods.** The Media browser is
 visibly not stock Discord.
