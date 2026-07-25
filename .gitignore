@@ -1,0 +1,12 @@
+# The Vencord checkout is disposable - scripts/setup.sh recreates it
+Vencord/
+
+# Test artefacts
+tests/.build/
+tests/.cache/
+
+# Settings backups made by scripts/install.sh
+vencord-settings-backup-*/
+
+node_modules/
+.DS_Store
