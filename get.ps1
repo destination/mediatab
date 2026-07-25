@@ -126,6 +126,8 @@ if ($discord) {
 }
 
 # ── build and hook up ──────────────────────────────────────────────────────
+$env:MEDIATAB_BOOTSTRAP = "1"
+
 Step "Building against the latest Vencord (a couple of minutes the first time)"
 & $bash -lc "cd '$($InstallDir -replace '\\','/')' && ./scripts/setup.sh"
 if ($LASTEXITCODE -ne 0) { Fail "The build failed. The output above should say why." }

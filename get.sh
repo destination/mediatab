@@ -124,6 +124,8 @@ if discord_up; then
 fi
 
 # ── build and hook up ──────────────────────────────────────────────────────
+export MEDIATAB_BOOTSTRAP=1
+
 step "Building against the latest Vencord (a couple of minutes the first time)"
 "$INSTALL_DIR/scripts/setup.sh"
 

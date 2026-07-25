@@ -82,6 +82,12 @@ if [ -f "$SETTINGS" ] && grep -q '"autoUpdate": true' "$SETTINGS"; then
     echo "    update with ./scripts/update.sh instead"
 fi
 
+# the one-command installer prints its own closing instructions
+if [ -n "${MEDIATAB_BOOTSTRAP:-}" ]; then
+    [ "$LINKED" = "1" ] || echo "    (copied rather than linked - re-run this after each build)"
+    exit 0
+fi
+
 cat <<'EOF'
 
 Done. Now:
