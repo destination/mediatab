@@ -66,9 +66,15 @@ test("the match captures the channelId and guildId variable names", { skip }, ()
 test("the patched module is still valid JavaScript", { skip }, () => {
     const patched = targetModule().replace(canonicalize(HEADER_PATCH.match), HEADER_PATCH.replace);
 
-    const start = patched.indexOf("function I(e){");
-    const end = patched.indexOf("function f(e){", start);
-    assert.ok(start >= 0 && end > start, "could not isolate the HeaderBar function");
+    // Isolate the HeaderBar function by position, not by its minified name,
+    // which changes with every Discord build.
+    const at = patched.indexOf("$self.HeaderToolbar");
+    const fnDecl = /function [A-Za-z_$][\w$]*\(/g;
+    const starts = [...patched.slice(0, at).matchAll(fnDecl)];
+    const start = starts.length ? starts[starts.length - 1].index : -1;
+    fnDecl.lastIndex = at;
+    const end = fnDecl.exec(patched)?.index ?? -1;
+    assert.ok(start >= 0 && end > at, "could not isolate the HeaderBar function");
 
     const fn = patched.slice(start, end);
     assert.doesNotThrow(

@@ -36,7 +36,7 @@ echo "==> syncing the plugin"
 "$ROOT/scripts/sync.sh"
 
 echo "==> typechecking"
-(cd Vencord && $(pnpm_cmd) testTsc)
+(cd Vencord && $(pnpm_cmd) test:ts)
 
 echo "==> checking the plugin's patch against Discord's current code"
 if node tests/fetch-discord-bundle.mjs >/dev/null 2>&1; then

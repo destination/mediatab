@@ -234,7 +234,7 @@ importable from the bundle. If you change an enum value, update both.
 
 ```bash
 node tests/run.mjs                     # 40 tests
-cd Vencord && pnpm testTsc             # typecheck
+cd Vencord && pnpm test:ts             # typecheck
 cd Vencord && pnpm lint                # eslint, including the header rule
 cd Vencord && npx stylelint "src/userplugins/mediaTab/styles.css"
 ../scripts/build.sh                    # real production build

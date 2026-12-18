@@ -11,7 +11,7 @@ import { openMediaModal } from "@utils/modal";
 import { RenderModalProps } from "@vencord/discord-types";
 import {
     ChannelStore, Modal, NavigationRouter, openModal, SearchableSelect, Select,
-    showToast, TextInput, Toasts, Tooltip, useCallback, useEffect, useMemo, useRef, useState
+    showToast, TextInput, Tooltip, useCallback, useEffect, useMemo, useRef, useState
 } from "@webpack/common";
 
 import { createPaginator, logger, Paginator, participantsOf, thumbnailFor } from "./search";
@@ -107,17 +107,17 @@ async function downloadItem(item: MediaItem) {
         setTimeout(() => URL.revokeObjectURL(href), 30_000);
     } catch (err) {
         logger.error("download failed", err);
-        showToast(`Could not download ${item.filename}`, Toasts.Type.FAILURE);
+        showToast({ text: `Could not download ${item.filename}`, variant: "critical" });
     }
 }
 
 async function downloadAll(items: MediaItem[]) {
-    showToast(`Downloading ${items.length} file${items.length === 1 ? "" : "s"}…`, Toasts.Type.MESSAGE);
+    showToast({ text: `Downloading ${items.length} file${items.length === 1 ? "" : "s"}…` });
     for (const item of items) {
         await downloadItem(item);
         await new Promise(r => setTimeout(r, 250));
     }
-    showToast("Downloads finished", Toasts.Type.SUCCESS);
+    showToast({ text: "Downloads finished", variant: "success" });
 }
 
 function openLightbox(items: MediaItem[], clicked: MediaItem) {
@@ -206,7 +206,7 @@ interface ItemActionsProps {
 function ItemActions({ item, close }: ItemActionsProps) {
     const actions: { label: string; run: () => void; }[] = [
         { label: "Jump", run: () => jumpTo(item, close) },
-        { label: "Copy link", run: () => { copyToClipboard(item.url); showToast("Link copied", Toasts.Type.SUCCESS); } },
+        { label: "Copy link", run: () => { copyToClipboard(item.url); showToast({ text: "Link copied", variant: "success" }); } },
         { label: "Download", run: () => void downloadItem(item) }
     ];
 
@@ -612,7 +612,7 @@ export function MediaBrowser({ channelId, guildId, modalProps }: Props) {
                             variant: "secondary",
                             onClick: () => {
                                 copyToClipboard(selectedItems.map(i => i.url).join("\n"));
-                                showToast(`Copied ${selectedItems.length} links`, Toasts.Type.SUCCESS);
+                                showToast({ text: `Copied ${selectedItems.length} links`, variant: "success" });
                             }
                         },
                         { text: "Clear selection", variant: "secondary", onClick: () => setSelected(new Set()) }
