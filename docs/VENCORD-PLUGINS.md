@@ -399,7 +399,7 @@ pnpm build            # production build into dist/
 pnpm watch            # rebuild on change
 pnpm inject           # point Discord at this build
 pnpm uninject         # undo
-pnpm testTsc          # typecheck only
+pnpm test:ts          # typecheck only
 pnpm lint             # eslint
 pnpm lint:fix         # autofix, including import order and file headers
 pnpm buildReporter    # headless run that reports failing patches
@@ -429,7 +429,7 @@ Vencord's lint enforces a file header. Every source file must start with:
 - [ ] Injected components wrapped in `<ErrorBoundary noop>`
 - [ ] Settings a patch reads marked `restartNeeded: true`
 - [ ] Official APIs preferred over patches wherever possible
-- [ ] `pnpm testTsc && pnpm lint && pnpm build` all clean
+- [ ] `pnpm test:ts && pnpm lint && pnpm build` all clean
 - [ ] Tested with a reload (`Cmd+R`), not just a plugin toggle
 
 ---

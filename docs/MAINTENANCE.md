@@ -153,7 +153,7 @@ tab → filter mapping (`{1:{has:["image","video"]}, …}`) is nearby.
 
 ### Vencord's own APIs
 
-Vencord occasionally renames or deprecates exports. `pnpm testTsc` catches all of
+Vencord occasionally renames or deprecates exports. `pnpm test:ts` catches all of
 it, since Vencord ships types for everything this plugin imports.
 
 Known migration in progress: the `ModalRoot` / `ModalHeader` / `ModalContent`
@@ -166,7 +166,7 @@ component from `@webpack/common`. This plugin already uses the new one.
 ./scripts/setup.sh     # pulls Vencord, reinstalls deps, syncs, rebuilds
 ```
 
-If the build then fails, it's an API change in Vencord — `pnpm testTsc` will
+If the build then fails, it's an API change in Vencord — `pnpm test:ts` will
 point at the line.
 
 ---
@@ -178,7 +178,7 @@ Worth running after any Discord or Vencord update:
 ```bash
 node tests/fetch-discord-bundle.mjs    # refresh the bundle
 node tests/run.mjs                     # 40 tests
-cd Vencord && pnpm testTsc && pnpm lint
+cd Vencord && pnpm test:ts && pnpm lint
 cd .. && ./scripts/build.sh
 ```
 
