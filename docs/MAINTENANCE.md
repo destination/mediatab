@@ -169,6 +169,21 @@ component from `@webpack/common`. This plugin already uses the new one.
 If the build then fails, it's an API change in Vencord — `pnpm test:ts` will
 point at the line.
 
+### Discord updates on macOS (new launcher, late 2026)
+
+Discord's macOS app is now a small launcher. The real app lives in
+`~/Library/Application Support/discord/app-<version>/Discord.app`, and a Discord
+update installs a fresh one without Vencord's patch.
+
+- Patch it again with the official Vencord installer, **v1.5.2 or newer**. Older
+  installers cannot find the new layout
+  ([Vencord issue #4851](https://github.com/Vendicated/Vencord/issues/4851)).
+- macOS blocks Terminal and scripts from that folder ("operation not
+  permitted"), so run the installer app, not the CLI from Terminal. Or switch on
+  the CLI's host app under Privacy & Security → App Management.
+- The `dist` link that `scripts/install.sh` made is not affected. Once Discord
+  is patched again, MediaTab loads as before.
+
 ---
 
 ## Routine checkup
