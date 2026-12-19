@@ -346,6 +346,15 @@ reload Discord. (If `install.sh` had to copy rather than symlink — Windows
 without Developer Mode — run `./scripts/install.sh` again afterwards. `update.sh`
 detects this and says so.)
 
+### Other user plugins in the same build
+
+Any other third-party plugin you `git clone` into `Vencord/src/userplugins/`
+(for example
+[MessageLoggerEnhanced](https://github.com/Syncxv/vc-message-logger-enhanced))
+is built in too. `update.sh` runs `git pull` in each of them. Type errors inside
+a third-party plugin only print a warning, because such plugins often use older
+Vencord names that still work. Type errors anywhere else still stop the update.
+
 ### Rebuilding after your own edits
 
 After changing anything in `plugin/mediaTab/`:

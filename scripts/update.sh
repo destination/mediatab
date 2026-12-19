@@ -32,11 +32,31 @@ else
     (cd Vencord && $(pnpm_cmd) install --frozen-lockfile)
 fi
 
+# Other user plugins cloned next to MediaTab (for example MessageLoggerEnhanced)
+# are their own git checkouts; pull them too.
+for repo in Vencord/src/userplugins/*/.git; do
+    [ -e "$repo" ] || continue
+    dir="$(dirname "$repo")"
+    echo "==> pulling $(basename "$dir")"
+    git -C "$dir" pull --ff-only
+done
+
 echo "==> syncing the plugin"
 "$ROOT/scripts/sync.sh"
 
 echo "==> typechecking"
-(cd Vencord && $(pnpm_cmd) test:ts)
+# Third-party user plugins often lag behind Vencord's types (deprecated names that
+# still work at runtime), so their errors only warn. Errors anywhere else stop here.
+TSC_OUT="$(cd Vencord && $(pnpm_cmd) test:ts 2>&1)" || {
+    OTHER="$(printf '%s\n' "$TSC_OUT" | grep 'error TS' | grep -v '^src/userplugins/' || true)"
+    OURS="$(printf '%s\n' "$TSC_OUT" | grep '^src/userplugins/mediaTab/' || true)"
+    if [ -n "$OTHER$OURS" ] || ! printf '%s\n' "$TSC_OUT" | grep -q 'error TS'; then
+        printf '%s\n' "$TSC_OUT"
+        exit 1
+    fi
+    echo "    warning: type errors in third-party user plugins (build continues):"
+    printf '%s\n' "$TSC_OUT" | grep 'error TS' | cut -d'(' -f1 | sort | uniq -c | sed 's/^/     /'
+}
 
 echo "==> checking the plugin's patch against Discord's current code"
 if node tests/fetch-discord-bundle.mjs >/dev/null 2>&1; then
